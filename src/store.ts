@@ -1,7 +1,3 @@
-/**
- * Zustand State Management Store
- * Optimized for performance with normalized state structure
- */
 
 import { create } from 'zustand';
 import {
@@ -18,8 +14,7 @@ interface StoreState {
   rootNodeId: NodeId | null;
   selectedNodeId: NodeId | null;
   validationResult: ValidationResult | null;
-  
-  // Actions
+
   addNode: (parentId: NodeId | null, condition?: string) => NodeId;
   updateNode: (id: NodeId, condition: string) => void;
   deleteNode: (id: NodeId) => void;
@@ -59,7 +54,6 @@ export const useLogicStore = create<StoreState>((set, get) => ({
 
       let updatedNodes = { ...currentNodes, [nodeId as string]: newNode };
 
-      // Update parent's children (immutably)
       if (parentId) {
         const parent = currentNodes[parentId as string];
         if (parent) {
@@ -107,7 +101,7 @@ export const useLogicStore = create<StoreState>((set, get) => ({
 
       let updatedNodes = { ...currentNodes };
 
-      // Remove from parent's children (immutably)
+   
       if (node.parentId) {
         const parent = currentNodes[node.parentId as string];
         if (parent) {
@@ -121,10 +115,10 @@ export const useLogicStore = create<StoreState>((set, get) => ({
         }
       }
 
-      // Delete the node
+  
       delete updatedNodes[id as string];
 
-      // Update root if necessary
+  
       let newRootId = get().rootNodeId;
       if (id === newRootId) {
         newRootId = null;
@@ -148,7 +142,6 @@ export const useLogicStore = create<StoreState>((set, get) => ({
 
       if (!sourceNode || !targetNode) return false;
 
-      // Check if this would create a cycle
       if (wouldLinkCreateCycle(currentNodes, sourceId, targetId)) {
         set({
           validationResult: {

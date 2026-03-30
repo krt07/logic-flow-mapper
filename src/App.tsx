@@ -1,7 +1,3 @@
-/**
- * Main Application Component
- */
-
 import React from 'react';
 import { Plus, RotateCcw } from 'lucide-react';
 import { useLogicStore } from './store';
@@ -42,8 +38,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      {/* Header */}
-      <header className="bg-white shadow-md border-b-4 border-blue-600">
+        <header className="bg-white shadow-md border-b-4 border-blue-600">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div>
@@ -74,7 +69,6 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left: Node Editor */}
@@ -104,8 +98,7 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Validation Panel */}
-          <div className="lg:col-span-1">
+                <div className="lg:col-span-1">
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h2 className="text-2xl font-bold text-gray-800 mb-4">
                 Validation
@@ -115,7 +108,6 @@ export const App: React.FC = () => {
                 simulateLogic={handleSimulate}
               />
 
-              {/* Stats */}
               <div className="mt-6 pt-6 border-t border-gray-300 space-y-3">
                 <div>
                   <p className="text-sm text-gray-600">Total Nodes</p>

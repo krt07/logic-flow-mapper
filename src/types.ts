@@ -1,6 +1,3 @@
-/**
- * Core data structures and types for the Logic Flow Mapper
- */
 
 export type NodeId = string & { readonly __brand: 'NodeId' };
 

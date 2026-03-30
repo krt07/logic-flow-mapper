@@ -1,7 +1,3 @@
-/**
- * Cycle Detection Engine using Depth-First Search (DFS)
- * Optimized for performance with memoization
- */
 
 import { NodeId, LogicNode, ValidationResult, NodeMap } from './types';
 
@@ -12,11 +8,7 @@ interface DFSState {
   cycleEdge?: { from: NodeId; to: NodeId };
 }
 
-/**
- * Detects cycles in the logic graph using DFS
- * Time Complexity: O(V + E) where V is nodes and E is edges
- * Space Complexity: O(V) for recursion stack
- */
+
 export class CycleDetector {
   private state: DFSState;
   private nodes: NodeMap;
@@ -31,9 +23,7 @@ export class CycleDetector {
     };
   }
 
-  /**
-   * Main validation method
-   */
+ 
   validate(rootNodeId: NodeId | null): ValidationResult {
     if (!rootNodeId) {
       return {
@@ -68,13 +58,9 @@ export class CycleDetector {
     };
   }
 
-  /**
-   * DFS implementation with cycle detection
-   */
   private dfs(nodeId: NodeId): boolean {
     const nodeKey = nodeId as string;
 
-    // Check memoization first
     if (this.memoizedResults.has(nodeKey)) {
       return this.memoizedResults.get(nodeKey)!;
     }
@@ -82,10 +68,10 @@ export class CycleDetector {
     const node = this.nodes[nodeKey];
     if (!node) {
       this.memoizedResults.set(nodeKey, true);
-      return true; // Safe node (doesn't exist)
+      return true; 
     }
 
-    // Cycle detected: node already in current recursion path
+  
     if (this.state.recursionStack.has(nodeKey)) {
       this.state.cycleEdge = { from: nodeId, to: nodeId };
       this.state.cycleNodes.push(nodeId);
@@ -93,7 +79,7 @@ export class CycleDetector {
     }
 
     if (this.state.visited.has(nodeKey)) {
-      return true; // Already processed, no cycle
+      return true; 
     }
 
     this.state.visited.add(nodeKey);
@@ -101,7 +87,6 @@ export class CycleDetector {
 
     let hasCycle = false;
 
-    // Check all children
     for (const childId of node.childrenIds) {
       if (!this.dfs(childId)) {
         this.state.cycleEdge = { from: nodeId, to: childId };
@@ -110,7 +95,6 @@ export class CycleDetector {
       }
     }
 
-    // Check linked node
     if (!hasCycle && node.linkedNodeId) {
       const linkedKey = node.linkedNodeId as string;
       if (this.state.recursionStack.has(linkedKey)) {
@@ -130,9 +114,6 @@ export class CycleDetector {
     return !hasCycle;
   }
 
-  /**
-   * Validate all nodes in the graph
-   */
   validateAll(): ValidationResult {
     const rootNodes = this.findRootNodes();
 
@@ -150,40 +131,29 @@ export class CycleDetector {
     };
   }
 
-  /**
-   * Find all root nodes (nodes with no parent)
-   */
+
   private findRootNodes(): NodeId[] {
     return Object.values(this.nodes)
       .filter((node) => !node.parentId)
       .map((node) => node.id);
   }
 
-  /**
-   * Clear memoization cache
-   */
   clearCache(): void {
     this.memoizedResults.clear();
   }
 }
 
-/**
- * Utility function for cycle detection
- */
 export const detectCycles = (nodes: NodeMap, rootNodeId: NodeId | null): ValidationResult => {
   const detector = new CycleDetector(nodes);
   return detector.validate(rootNodeId);
 };
 
-/**
- * Check if linking two nodes would create a cycle
- */
+
 export const wouldLinkCreateCycle = (
   nodes: NodeMap,
   sourceNodeId: NodeId,
   targetNodeId: NodeId
 ): boolean => {
-  // Create a temporary link and check for cycles
   const tempNode = { ...nodes[sourceNodeId as string] };
   tempNode.linkedNodeId = targetNodeId;
 

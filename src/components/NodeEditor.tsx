@@ -1,7 +1,3 @@
-/**
- * Node Editor Component
- * Handles individual node editing and interaction
- */
 
 import React, { useState } from 'react';
 import { Trash2, Link2, Unlink, ChevronDown, ChevronRight } from 'lucide-react';
@@ -109,8 +105,7 @@ export const NodeEditor: React.FC<NodeEditorProps> = ({
         </span>
       </div>
 
-      {/* Action buttons */}
-      <div className="flex flex-wrap gap-2 mb-3">
+          <div className="flex flex-wrap gap-2 mb-3">
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -208,9 +203,7 @@ export const NodeEditor: React.FC<NodeEditorProps> = ({
   );
 };
 
-/**
- * Container component to handle node lookup from store
- */
+
 interface NodeEditorContainerProps {
   nodeId: NodeId;
 }

@@ -1,7 +1,3 @@
-/**
- * Validation Panel Component
- * Displays validation results and cycle information
- */
 
 import React from 'react';
 import { AlertCircle, CheckCircle, Info } from 'lucide-react';
@@ -37,7 +33,7 @@ export const ValidationPanel: React.FC<ValidationPanelProps> = ({
         }
       `}
     >
-      {/* Status Header */}
+  
       <div className="flex items-center gap-3 mb-4">
         {validationResult.isValid ? (
           <>
@@ -60,7 +56,6 @@ export const ValidationPanel: React.FC<ValidationPanelProps> = ({
         )}
       </div>
 
-      {/* Cycle Information */}
       {!validationResult.isValid && validationResult.cycleEdge && (
         <div className="mb-4 p-3 bg-red-100 border border-red-300 rounded">
           <div className="flex items-center gap-2 mb-2">
@@ -85,7 +80,6 @@ export const ValidationPanel: React.FC<ValidationPanelProps> = ({
         </div>
       )}
 
-      {/* Simulate Button */}
       <button
         onClick={simulateLogic}
         disabled={!isSimulationEnabled}
@@ -106,7 +100,6 @@ export const ValidationPanel: React.FC<ValidationPanelProps> = ({
         {isSimulationEnabled ? '▶ Simulate Logic' : '⊘ Errors Found'}
       </button>
 
-      {/* Info message */}
       <p className="text-xs text-gray-600 mt-2 text-center">
         {validationResult.isValid
           ? 'Your logic flow is ready for testing'
